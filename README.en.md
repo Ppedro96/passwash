@@ -35,6 +35,15 @@ npm install github:Ppedro96/passwash
 npm test
 ```
 
+In a terminal (0.3.0), good for AI agents that paste command output into a chat:
+
+```bash
+npm install -g github:Ppedro96/passwash
+docker inspect app 2>&1 | passwash
+```
+
+It waits for the command to end, masks what it finds and writes the rest unchanged. On error it prints nothing and exits with 1. A bare key with no hint around it only gets caught when its format is known.
+
 See the [Portuguese README](README.md) for the n8n node, scanning saved notes and known misses.
 
 ## License

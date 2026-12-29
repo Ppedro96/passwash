@@ -1,9 +1,10 @@
 {
   "name": "passwash",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Tira senha e chave de texto corrido em português do Brasil antes de salvar. Um arquivo, sem dependência.",
   "main": "passwash.js",
-  "files": ["passwash.js", "varrer.js", "n8n"],
+  "bin": { "passwash": "cli.js" },
+  "files": ["passwash.js", "cli.js", "varrer.js", "n8n"],
   "scripts": { "test": "node testes/testar.js" },
   "keywords": ["pt-br", "portugues", "secrets", "redaction", "senha", "n8n", "llm", "agent-memory"],
   "author": "Pedro Vieira (Insight 360)",

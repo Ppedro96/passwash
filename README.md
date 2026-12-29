@@ -68,6 +68,21 @@ const { texto, achados } = passwash(nota);
 // achados: [{ tipo: 'senha', inicio: 28, tamanho: 11 }]
 ```
 
+### No terminal
+
+```bash
+npm install -g github:Ppedro96/passwash
+docker inspect app 2>&1 | passwash
+passwash --contar < saida.log > limpa.log
+```
+
+Bom pra agente de IA que roda comando e devolve a saída na conversa. Ele espera o comando terminar, troca o que achou e escreve o resto igual. Se der erro, não mostra nada e sai com código 1. O `--contar` diz quantos cobriu, por tipo, na saída de erro.
+
+Duas coisas pra saber:
+
+- **Chave solta passa.** Um valor sozinho na linha, sem "senha", "token" ou `NOME=` por perto, só é pego quando o formato é conhecido (OpenAI, GitHub, TrueNAS e outros).
+- **Em log ele cobre um pouco à toa.** Num registro de sistema com 60 mil linhas foram 113 trechos, quase todos o `Stream#0:1` do ffmpeg. Levou 7 segundos.
+
 ### No n8n
 
 ```bash
