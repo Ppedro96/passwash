@@ -1,7 +1,7 @@
-// Passa a Peneira nas notas que já existem, só lendo. Diz quais têm segredo pelo ID, nunca mostra texto nem valor, e não grava nada.
+// Passa o passwash nas notas que já existem, só lendo. Diz quais têm segredo pelo ID, nunca mostra texto nem valor, e não grava nada.
 // uso: <respostas do scroll do Qdrant, uma ou várias, em JSON> | node varrer.js [--ids]
 //   aceita também um JSON por linha: {"id","conteudo"}, com content, text ou texto no lugar de conteudo se for o caso
-const peneira = require('./peneira.js');
+const passwash = require('./passwash.js');
 const { isUtf8 } = require('buffer');
 const pedacos = [];
 process.stdin.on('data', c => pedacos.push(c)).on('end', () => {
@@ -20,7 +20,7 @@ process.stdin.on('data', c => pedacos.push(c)).on('end', () => {
   const vistos = new Set(), porTipo = {}, achadas = []; let repetidas = 0;
   for (const n of notas) {
     if (n.id !== '?' && vistos.has(n.id)) { repetidas++; continue; } vistos.add(n.id);
-    const a = peneira(n.c).achados; if (!a.length) continue;
+    const a = passwash(n.c).achados; if (!a.length) continue;
     const tipos = {}; for (const x of a) { tipos[x.tipo] = (tipos[x.tipo] || 0) + 1; porTipo[x.tipo] = (porTipo[x.tipo] || 0) + 1; }
     achadas.push({ id: n.id, projeto: n.projeto, tipo: n.tipo, tipos });
   }

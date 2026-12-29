@@ -1,15 +1,15 @@
-# Peneira
+# passwash
 
 **Tira senha e chave de texto corrido em português do Brasil, antes de o texto ser salvo.**
 
-Feita pra nota de agente de IA, ticket, chat e log de atendimento: lugares onde alguém escreve "a senha do painel ficou X" e a frase vai parar num banco, numa busca ou numa API de terceiro.
+Feito pra nota de agente de IA, ticket, chat e log de atendimento: lugares onde alguém escreve "a senha do painel ficou X" e a frase vai parar num banco, numa busca ou numa API de terceiro.
 
 *English: built for Brazilian Portuguese prose. See [README.en.md](README.en.md).*
 
 ```js
-const peneira = require('./peneira.js');
+const passwash = require('./passwash.js');
 
-peneira('troquei a senha do wifi pra Girassol@88 ontem').texto
+passwash('troquei a senha do wifi pra Girassol@88 ontem').texto
 // troquei a senha do wifi pra [SEGREDO REMOVIDO: senha] ontem
 ```
 
@@ -33,11 +33,11 @@ Tem algumas regras de inglês ("password is X") porque nota técnica brasileira 
 
 ## Quanto acerta
 
-Notas inventadas, escritas por um agente de IA que não recebeu as regras. Na Peneira, vale a primeira vez que cada prova rodou, antes de qualquer correção feita por causa dela.
+Notas inventadas, escritas por um agente de IA que não recebeu as regras. No passwash, vale a primeira vez que cada prova rodou, antes de qualquer correção feita por causa dela.
 
 | | Prova 4: com segredo que passaram | Prova 4: limpas estragadas | Prova 5: com segredo que passaram | Prova 5: limpas estragadas |
 |---|---|---|---|---|
-| **Peneira** | **18 de 100** | 2 de 150 | **18 de 100** | 4 de 150 |
+| **passwash** | **18 de 100** | 2 de 150 | **18 de 100** | 4 de 150 |
 | [pasteshield](https://github.com/963239327/pasteshield-secret-sanitizer) f48bfd1 | 75 | 0 | 79 | 4 |
 | [CredSweeper](https://github.com/Samsung/CredSweeper) 1.21.1 | 78 | 13 | 83 | 9 |
 | [betterleaks](https://github.com/betterleaks/betterleaks) 2.0.3 | 91 | 0 | 93 | 0 |
@@ -58,20 +58,20 @@ Leia com quatro ressalvas:
 ## Usar
 
 ```bash
-npm install github:Ppedro96/peneira
+npm install github:Ppedro96/passwash
 ```
 
-Ou copie o `peneira.js`. Node 18 ou mais novo.
+Ou copie o `passwash.js`. Node 18 ou mais novo.
 
 ```js
-const { texto, achados } = peneira(nota);
+const { texto, achados } = passwash(nota);
 // achados: [{ tipo: 'senha', inicio: 28, tamanho: 11 }]
 ```
 
 ### No n8n
 
 ```bash
-node n8n/gerar-no.js body.conteudo > no-peneira.js
+node n8n/gerar-no.js body.conteudo > no-passwash.js
 ```
 
 Cole num nó Code (Run Once for All Items) antes de qualquer nó que grave ou mande o texto pra fora. O argumento é o campo onde está o texto. Se o campo não existir, o nó para com erro em vez de deixar passar.
@@ -105,19 +105,19 @@ Uma nota por linha: `{"id","classe":"segredo ou limpo","tipo","texto","segredos"
 
 Na dúvida, deixa passar. Nota boa estragada some sem ninguém notar.
 
-## O que ela erra
+## O que ele erra
 
-- Nota técnica cheia de código e JSON é onde ela mais cobre à toa. A 0.1.1 corrigiu as famílias mais comuns (documentação de API, ID curto, número de porta, código de erro), e ainda acontece.
+- Nota técnica cheia de código e JSON é onde ele mais cobre à toa. A 0.1.1 corrigiu as famílias mais comuns (documentação de API, ID curto, número de porta, código de erro), e ainda acontece.
 - Senha que é palavra comum, sem ligação clara: "senha parabens" passa.
-- Charada: em "a senha é a placa do carro com o ano no fim", ela cobre a palavra "placa".
+- Charada: em "a senha é a placa do carro com o ano no fim", ele cobre a palavra "placa".
 - Segredo partido em pedaços, ou chave só de letras.
 - Dado pessoal não é o assunto: CPF, telefone e e-mail ficam.
 
-Achou frase que escapou ou que ela estragou? Abra uma issue com a frase **inventada**, nunca com a senha de verdade.
+Achou frase que escapou ou que ele estragou? Abra uma issue com a frase **inventada**, nunca com a senha de verdade.
 
 ## De onde veio
 
-Nasceu na [Insight 360](https://insight360.marketing) pra limpar a memória dos nossos agentes de IA, e foi escrita com um deles. Nenhum código copiado. Ideias lidas: a regra de prosa com lista de palavras comuns ([pasteshield](https://github.com/963239327/pasteshield-secret-sanitizer) e [sessionmem](https://github.com/catfish-1234/sessionmem), MIT) e a prova com candidatos difíceis (betterleaks e CredSweeper, MIT).
+Nasceu na [Insight 360](https://insight360.marketing) pra limpar a memória dos nossos agentes de IA, e foi escrito com um deles. Nenhum código copiado. Ideias lidas: a regra de prosa com lista de palavras comuns ([pasteshield](https://github.com/963239327/pasteshield-secret-sanitizer) e [sessionmem](https://github.com/catfish-1234/sessionmem), MIT) e a prova com candidatos difíceis (betterleaks e CredSweeper, MIT).
 
 ## Licença
 

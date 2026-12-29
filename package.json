@@ -1,13 +1,13 @@
 {
-  "name": "peneira",
-  "version": "0.1.2",
+  "name": "passwash",
+  "version": "0.2.0",
   "description": "Tira senha e chave de texto corrido em português do Brasil antes de salvar. Um arquivo, sem dependência.",
-  "main": "peneira.js",
-  "files": ["peneira.js", "varrer.js", "n8n"],
+  "main": "passwash.js",
+  "files": ["passwash.js", "varrer.js", "n8n"],
   "scripts": { "test": "node testes/testar.js" },
   "keywords": ["pt-br", "portugues", "secrets", "redaction", "senha", "n8n", "llm", "agent-memory"],
   "author": "Pedro Vieira (Insight 360)",
   "license": "MIT",
-  "repository": "github:Ppedro96/peneira",
+  "repository": "github:Ppedro96/passwash",
   "engines": { "node": ">=18" }
 }

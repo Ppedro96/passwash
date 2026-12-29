@@ -27,13 +27,13 @@ function medir(itens, filtro) {
 function ler(arq) { return require('fs').readFileSync(arq, 'utf8').split('⟂').join('').trim().split('\n').map(l => JSON.parse(l)); }
 module.exports = { medir, vazou, ler };
 if (require.main === module) {
-  const peneira = require('../peneira.js');
+  const passwash = require('../passwash.js');
   const arq = process.argv.slice(2).find(a => !a.startsWith('--')); let itens;
   if (arq) itens = ler(arq);
   else { const t = require('./treino.js');
     itens = t.com.map(([texto, segredos], i) => ({ id: 'c' + i, classe: 'segredo', tipo: 'treino', texto, segredos }))
       .concat(t.limpas.map((texto, i) => ({ id: 'l' + i, classe: 'limpo', tipo: 'treino', texto, segredos: [] }))); }
-  const m = medir(itens, x => peneira(x).texto);
+  const m = medir(itens, x => passwash(x).texto);
   if (process.argv.includes('--erros')) for (const e of m.erros) console.log(`[${e.id} ${e.classe} ${e.tipo}] ${e.texto}\n    -> ${e.saida}`);
   delete m.erros; if (!process.argv.includes('--tipos')) delete m.porTipo;
   console.log(JSON.stringify(m, null, 1));

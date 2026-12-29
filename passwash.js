@@ -1,8 +1,8 @@
-// Peneira: tira senha e chave de um texto corrido, em português ou inglês, antes de salvar.
+// passwash: tira senha e chave de um texto corrido, em português ou inglês, antes de salvar.
 // Um arquivo, sem dependência, sem rede, sem require. Roda no Node e no Code node do n8n.
-// peneira(texto) -> { texto, achados: [{ tipo, inicio, tamanho }] }. O valor nunca sai no retorno.
-/* PENEIRA-INICIO */
-var peneira = (function () {
+// passwash(texto) -> { texto, achados: [{ tipo, inicio, tamanho }] }. O valor nunca sai no retorno.
+/* PASSWASH-INICIO */
+var passwash = (function () {
   'use strict';
 
   // ---------- 1. Formatos de máquina: o desenho da chave já basta ----------
@@ -548,5 +548,5 @@ var peneira = (function () {
     return { texto: out + s.slice(pos), achados: fim.map(function (f) { return { tipo: f[2], inicio: f[0], tamanho: f[1] - f[0] }; }) };
   };
 })();
-/* PENEIRA-FIM */
-if (typeof module !== 'undefined' && module.exports) module.exports = peneira;
+/* PASSWASH-FIM */
+if (typeof module !== 'undefined' && module.exports) module.exports = passwash;
